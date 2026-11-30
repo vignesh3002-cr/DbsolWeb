@@ -86,8 +86,7 @@ export default function RetailWholesale() {
           </motion.h1>
 
           <p className="mt-6 text-md text-gray-200 max-w-2xl">
-            Modernize retail operations with unified commerce, intelligent inventory,
-            and customer-centric digital platforms.
+           DBSol Technologies helps retail and wholesale enterprises transform operations with Microsoft Dynamics 365. Our implementation and consulting services deliver unified commerce, intelligent inventory management, automated supply chain processes, and data-driven decision-making for sustainable growth.
           </p>
 
           <div className="mt-10 flex gap-4">

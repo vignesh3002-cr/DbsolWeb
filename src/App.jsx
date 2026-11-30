@@ -45,6 +45,7 @@ import NewsPage from "./components/NewsPage";
 import WhyChooseUs from "./components/WhyChooseUs";
 import CompanyStats from "./components/companyStats";
 import ScrollToTop from "./components/ScrollToTop";
+import StickyCTA from "./components/StickyCTA";
 
 import AdminDashboard from "./pages/emp/AdminDashboard";
 import ApplyLeave from "./pages/emp/ApplyLeave";
@@ -58,6 +59,7 @@ import SecurityPrivacy from "./pages/Insights & Resources/SecurityPrivacy";
 import ResourceLibraryPage from "./pages/Insights & Resources/ResourceLibraryPage";
 import BlogIndex from "./pages/BlogIndex";
 import BlogArticle from "./pages/BlogArticle";
+import { insightsArticles } from "./data/insightsArticles";
 
 const siteUrl = "https://www.dbsoltechnologies.com";
 const pageTitles = {
@@ -166,16 +168,29 @@ function PageMetadata() {
   const canonicalPath = pathname.toLowerCase() === "/"
     ? "/"
     : `${pathname.toLowerCase().replace(/\/+$/, "")}/`;
-  const canonicalUrl = `${siteUrl}${canonicalPath}`;
+  const blogSlug = canonicalPath.match(/^\/blogs\/([^/]+)\/$/)?.[1];
+  const blogArticle = blogSlug
+    ? insightsArticles.find(
+        (article) =>
+          article.slug === blogSlug || article.legacySlugs?.includes(blogSlug),
+      )
+    : null;
+  const canonicalUrl = blogArticle
+    ? `${siteUrl}/blogs/${blogArticle.slug}/`
+    : `${siteUrl}${canonicalPath}`;
   const pageName = canonicalPath
     .split("/")
     .filter(Boolean)
     .pop()
     ?.replace(/-/g, " ")
     .replace(/\b\w/g, (letter) => letter.toUpperCase());
-  const title = pageTitles[canonicalPath]
-    ?? `${pageName ?? "DBSol Technologies"} | DBSol Technologies`;
-  const description = pageDescriptions[canonicalPath]
+  const title = blogArticle
+    ? `${blogArticle.seoTitle || blogArticle.title} | DBSol Technologies`
+    : pageTitles[canonicalPath]
+      ?? `${pageName ?? "DBSol Technologies"} | DBSol Technologies`;
+  const description = blogArticle?.metaDescription
+    ?? blogArticle?.excerpt
+    ?? pageDescriptions[canonicalPath]
     ?? "DBSol Technologies delivers Dynamics 365 F&O implementation, migration and support to help businesses modernise ERP and streamline operations. Talk to our experts.";
 
   return (
@@ -344,6 +359,7 @@ function App() {
       <SiteStructuredData />
       <SiteBreadcrumbStructuredData />
       <ScrollToTop />
+      <StickyCTA />
 
       <Routes>
         <Route path="/" element={<Home />} />

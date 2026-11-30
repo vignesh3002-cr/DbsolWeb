@@ -80,14 +80,13 @@ export default function ITITES() {
           <motion.h1
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-5xl lg:text-4xl font-bold max-w-3xl"
+            className="text-4xl lg:text-4xl font-bold max-w-3xl"
           >
             IT & ITES Solutions for Digital Scale
           </motion.h1>
-
-          <p className="mt-6 text-md text-gray-200 max-w-2xl">
-            Empower IT organizations with cloud, security, analytics, and
-            intelligent platforms to scale faster and operate smarter.
+/
+          <p className="mt-6 text-md text-gray-200 max-w-3xl">
+            DBSol Technologies helps IT and ITES organisations accelerate digital transformation through cloud computing, cybersecurity, data analytics and intelligent technology platforms. Our IT consulting and implementation services support businesses in modernising IT infrastructure, strengthening security, optimising operational processes and leveraging scalable digital solutions to improve efficiency, drive innovation and achieve sustainable business growth.
           </p>
 
           <div className="mt-10 flex gap-4">

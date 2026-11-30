@@ -12,7 +12,10 @@ import {
   FaHeartbeat,
   FaShieldAlt,
   FaDatabase,
-  FaChartLine
+  FaChartLine,
+  FaClipboardList,
+  FaCog,
+  FaArrowRight,
 } from "react-icons/fa"
 
 export default function Healthcare() {
@@ -100,7 +103,7 @@ export default function Healthcare() {
           <motion.h1
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-5xl lg:text-4xl font-bold max-w-3xl"
+            className="text-4xl lg:text-4xl font-bold max-w-3xl"
           >
             Microsoft Dynamics 365 Solutions for Healthcare Organisations
           </motion.h1>
@@ -130,75 +133,61 @@ export default function Healthcare() {
         </div>
       </section>
 
-      {/* VALUE STRIP */}
-      <section className="py-20 bg-white dark:bg-gray-800">
-        <div className="max-w-6xl mx-auto px-6 grid md:grid-cols-3 gap-10 text-center">
-          {[
-            ["50%+", "Faster Patient Data Access"],
-            ["40%+", "Operational Efficiency Improvement"],
-            ["99%", "Healthcare Data Security"],
-          ].map((item, i) => (
-            <div key={i}>
-              <p className="text-4xl font-bold text-blue-600">{item[0]}</p>
-              <p className="mt-2 text-gray-600 dark:text-gray-300">{item[1]}</p>
+      <section className="bg-white py-16 dark:bg-gray-800">
+        <div className="mx-auto max-w-6xl px-6">
+          <div className="grid gap-12 lg:grid-cols-2">
+            <div>
+              <h2 className="mb-5 text-2xl font-bold text-gray-900 dark:text-white lg:text-3xl">
+                Common Challenges in Healthcare Operations
+              </h2>
+              <ul className="space-y-4 text-md text-gray-700 dark:text-gray-200">
+                {[
+                  "Coordinating finance, purchasing and inventory across hospitals, clinics and multiple locations",
+                  "Maintaining visibility of healthcare supplies, stock levels and replenishment needs",
+                  "Reducing manual hand-offs between procurement, operations and finance teams",
+                  "Producing timely financial and operational reports from disconnected systems",
+                ].map((challenge) => (
+                  <li key={challenge}>{challenge}</li>
+                ))}
+              </ul>
             </div>
-          ))}
-        </div>
-      </section>
 
-      {/* CHALLENGES */}
-      <section className="py-24">
-        <div className="max-w-6xl mx-auto px-6">
-          <h2 className="text-3xl font-bold text-gray-900 dark:text-white text-center mb-16">
-            What Are the ERP Challenges Faced by Healthcare Organisations?
-          </h2>
-
-          <div className="grid md:grid-cols-2 gap-8">
-            {[
-              "Coordinating finance, purchasing and inventory across hospitals, clinics and multiple locations",
-              "Maintaining visibility of healthcare supplies, stock levels and replenishment needs",
-              "Reducing manual hand-offs between procurement, operations and finance teams",
-              "Producing timely financial and operational reports from disconnected systems",
-            ].map((c, i) => (
-              <motion.div
-                key={i}
-                whileHover={{ y: -4 }}
-                className="p-8 rounded-2xl bg-white dark:bg-gray-800 shadow-lg"
-              >
-                <p className="text-gray-700 dark:text-gray-300 text-md">
-                  {c}
-                </p>
-              </motion.div>
-            ))}
+            <div className="rounded-3xl bg-slate-50 p-8 shadow-sm ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-700">
+              <div className="mb-5 flex items-center gap-3">
+                <FaClipboardList className="text-2xl text-blue-600" />
+                <h3 className="text-2xl font-bold text-gray-900 dark:text-white">
+                  Why healthcare workflows become disconnected
+                </h3>
+              </div>
+              <p className="text-md leading-8 text-gray-600 dark:text-gray-300">
+                Hospitals, clinics and suppliers often coordinate purchasing,
+                inventory and financial processes across multiple teams and
+                systems. Fragmented records can make it harder to track costs,
+                supplies and operational performance.
+              </p>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* SOLUTIONS */}
-      <section className="py-28 bg-white dark:bg-gray-800">
-        <div className="max-w-6xl mx-auto px-6">
-          <h2 className="text-3xl font-bold text-gray-900 dark:text-white text-center mb-20">
-            How Can Dynamics 365 Improve Healthcare Operations?
+      <section className="bg-slate-50 py-20 dark:bg-gray-900">
+        <div className="mx-auto max-w-6xl px-6">
+          <h2 className="mb-10 text-center text-2xl font-bold text-gray-900 dark:text-white lg:text-3xl">
+            How Dynamics 365 Improves Healthcare Operations
           </h2>
-
-          <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
-            {solutions.map((item, i) => (
+          <div className="grid gap-6 md:grid-cols-3">
+            {[
+              "Connect finance, procurement and inventory workflows across facilities",
+              "Improve visibility into purchasing, supply levels and replenishment needs",
+              "Bring operational and financial information together for reporting",
+            ].map((item) => (
               <motion.div
-                whileHover={{ scale: 1.04 }}
-                key={i}
-                className="rounded-2xl p-8 bg-white/10 backdrop-blur-lg border border-white/20 text-white"
+                whileHover={{ y: -4 }}
+                key={item}
+                className="rounded-2xl bg-white p-8 shadow-sm ring-1 ring-slate-200 dark:bg-gray-800 dark:ring-slate-700"
               >
-                <div className="text-3xl text-blue-400 mb-4">
-                  <item.icon />
-                </div>
-
-                <h3 className="text-xl text-black dark:text-white font-semibold mb-3">
-                  {item.title}
-                </h3>
-
-                <p className="text-gray-500 dark:text-gray-300 text-sm leading-relaxed">
-                  {item.desc}
-                </p>
+                <FaChartLine className="mb-4 text-3xl text-blue-600" />
+                <p className="text-md leading-7 text-gray-700 dark:text-gray-200">{item}</p>
               </motion.div>
             ))}
           </div>
@@ -207,49 +196,58 @@ export default function Healthcare() {
 
       <section className="py-20">
         <div className="mx-auto max-w-6xl px-6">
-          <div className="mx-auto mb-10 max-w-3xl text-center">
-            <h2 className="mb-4 text-3xl font-bold text-gray-900 dark:text-white">
-              Healthcare ERP Implementation and Integration
-            </h2>
-            <p className="leading-relaxed text-gray-600 dark:text-gray-300">
-              Our healthcare ERP implementation approach starts with discovery
-              and process mapping, followed by solution design, configuration,
-              data migration, integration planning, user testing, training and
-              go-live support. Scope is tailored to the organisation and its
-              existing clinical and business systems.
-            </p>
-          </div>
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              ["Discovery and design", "Document current workflows, reporting needs, systems and implementation priorities."],
-              ["Configuration and migration", "Configure agreed ERP processes and plan data preparation, migration and validation."],
-              ["Integration and testing", "Define interfaces with relevant existing systems and test end-to-end business workflows."],
-              ["Training and support", "Prepare users for launch and provide post-implementation support for the delivered solution."],
-            ].map(([title, desc]) => (
-              <article key={title} className="rounded-2xl bg-white p-6 shadow-sm dark:bg-gray-800">
-                <h3 className="mb-2 font-bold text-gray-900 dark:text-white">{title}</h3>
-                <p className="text-gray-600 dark:text-gray-300">{desc}</p>
-              </article>
-            ))}
+          <h2 className="mb-12 text-2xl font-bold text-gray-900 dark:text-white lg:text-3xl">
+            Healthcare Technology Capabilities
+          </h2>
+          <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-3">
+            {solutions.slice(0, 3).map((item) => {
+              const Icon = item.icon
+              return (
+                <div key={item.title} className="rounded-2xl bg-white p-8 shadow-lg dark:bg-gray-800">
+                  <Icon className="mb-5 text-3xl text-blue-600" />
+                  <h3 className="mb-3 text-xl font-bold text-gray-900 dark:text-white">{item.title}</h3>
+                  <p className="text-md leading-7 text-gray-600 dark:text-gray-300">{item.desc}</p>
+                </div>
+              )
+            })}
           </div>
         </div>
       </section>
 
       <section className="bg-white py-20 dark:bg-gray-800">
         <div className="mx-auto max-w-6xl px-6">
-          <h2 className="mb-4 text-center text-3xl font-bold text-gray-900 dark:text-white">
+          <h2 className="mb-12 text-2xl font-bold text-gray-900 dark:text-white lg:text-3xl">
+            Healthcare Data, Security and Analytics
+          </h2>
+          <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-3">
+            {solutions.slice(3).map((item) => {
+              const Icon = item.icon
+              return (
+                <div key={item.title} className="rounded-2xl bg-slate-50 p-8 shadow-sm ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-700">
+                  <Icon className="mb-5 text-3xl text-blue-600" />
+                  <h3 className="mb-3 text-xl font-bold text-gray-900 dark:text-white">{item.title}</h3>
+                  <p className="text-base leading-7 text-gray-600 dark:text-gray-300">{item.desc}</p>
+                </div>
+              )
+            })}
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-slate-50 py-20 dark:bg-gray-900">
+        <div className="mx-auto max-w-6xl px-6">
+          <h2 className="mb-10 text-center text-2xl font-bold text-gray-900 dark:text-white lg:text-3xl">
             Financial Management and Procurement Automation
           </h2>
           <p className="mx-auto mb-10 max-w-3xl text-center leading-relaxed text-gray-600 dark:text-gray-300">
             Healthcare financial management connects budgets, purchasing,
-            supplier activity and reporting. Healthcare procurement solutions
-            can organise requisitions, approvals and purchasing records, while
-            inventory management helps teams see stock and replenishment needs
-            across locations.
+            supplier activity and reporting. Procurement and inventory
+            workflows help teams coordinate requisitions, approvals, stock and
+            replenishment across locations.
           </p>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {healthcareWorkflows.map((item) => (
-              <article key={item.title} className="rounded-2xl border border-gray-200 p-6 dark:border-gray-700">
+              <article key={item.title} className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200 dark:bg-gray-800 dark:ring-slate-700">
                 <h3 className="mb-3 font-bold text-gray-900 dark:text-white">{item.title}</h3>
                 <p className="text-gray-600 dark:text-gray-300">{item.desc}</p>
               </article>
@@ -258,20 +256,78 @@ export default function Healthcare() {
         </div>
       </section>
 
-      {/* CASE STUDY */}
-      <section
-        id="case-studies"
-        className="py-16 max-w-5xl mx-auto px-6"
-      >
-        <p className="text-xs tracking-[2px] uppercase text-gray-400 font-medium mb-2">
-          Case Study
-        </p>
+      <section className="bg-slate-50 py-20 dark:bg-gray-900">
+        <div className="mx-auto max-w-6xl px-6">
+          <h2 className="mb-10 text-center text-2xl font-bold text-gray-900 dark:text-white lg:text-3xl">
+            Healthcare ERP Implementation and Integration
+          </h2>
+          <p className="mx-auto mb-10 max-w-3xl text-center leading-relaxed text-gray-600 dark:text-gray-300">
+            DBSol works with healthcare stakeholders to define practical scope,
+            connect relevant workflows and plan adoption around operational
+            requirements. Implementation includes discovery, solution design,
+            configuration, migration, integration planning, user testing and
+            go-live support.
+          </p>
+          <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-5">
+            {[
+              "Healthcare process assessment and requirement mapping",
+              "ERP and reporting design for healthcare operations",
+              "System configuration, integrations and workflow testing",
+              "Data migration, user training and adoption planning",
+              "Go-live support and continuous optimization",
+            ].map((step, index) => (
+              <div key={step} className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200 dark:bg-gray-800 dark:ring-slate-700">
+                <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-full bg-blue-100 text-sm font-bold text-blue-700 dark:bg-blue-900/30 dark:text-blue-300">
+                  {index + 1}
+                </div>
+                <p className="text-base leading-7 text-gray-700 dark:text-gray-200">{step}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
-        <h2 className="text-3xl font-bold text-gray-800 dark:text-white mb-8">
-          Healthcare ERP Case Study
-        </h2>
+      <section className="mx-auto max-w-6xl px-6 py-20">
+        <div className="mb-10 flex items-center justify-between gap-4">
+          <h2 className="text-2xl font-bold text-gray-900 dark:text-white lg:text-3xl">
+            Frequently Asked Questions
+          </h2>
+          <div className="hidden items-center gap-2 text-blue-600 md:flex">
+            <FaCog />
+            <span className="font-medium">Healthcare ERP expertise</span>
+          </div>
+        </div>
+        <div className="space-y-5">
+          {healthcareFaqs.map(({ q, a }) => (
+            <div key={q} className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200 dark:bg-gray-800 dark:ring-slate-700">
+              <h3 className="mb-2 text-lg font-bold text-gray-900 dark:text-white">{q}</h3>
+              <p className="text-base leading-7 text-gray-600 dark:text-gray-300">{a}</p>
+            </div>
+          ))}
+        </div>
+      </section>
 
-        <div className="grid gap-5">
+      <section className="mx-auto max-w-6xl px-6 pb-20">
+        <div className="rounded-3xl bg-gradient-to-r from-blue-700 to-indigo-700 p-10 text-white shadow-xl">
+          <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+            <div>
+              <p className="mb-2 text-sm font-semibold uppercase tracking-[0.2em] text-blue-100">Healthcare transformation</p>
+              <h2 className="text-2xl font-bold">Ready to connect your healthcare operations?</h2>
+            </div>
+            <Link
+              to="/contact-us/"
+              className="inline-flex items-center justify-center gap-2 rounded-lg bg-white px-6 py-3 font-semibold text-blue-700 transition hover:bg-blue-50"
+            >
+              Talk to Our Experts <FaArrowRight />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section id="case-studies" className="mx-auto max-w-5xl px-6 pb-20">
+        <p className="mb-2 text-xs font-medium uppercase tracking-[2px] text-gray-500">Case Study</p>
+        <h2 className="mb-8 text-2xl font-bold text-gray-900 dark:text-white">Featured Project</h2>
+        <div className="grid gap-6">
           {cases.map((item, index) => (
             <Link to={`/case-studies/${item.id}/`} key={item.id}>
               <motion.div
@@ -279,83 +335,27 @@ export default function Healthcare() {
                 whileInView={{ opacity: 1, y: 0 }}
                 whileHover={{ y: -4 }}
                 transition={{ duration: 0.3, delay: index * 0.1 }}
-                className="bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 rounded-2xl overflow-hidden shadow-sm hover:shadow-md"
+                className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm hover:shadow-md dark:border-gray-700 dark:bg-gray-800"
               >
-                <div className="relative h-44 overflow-hidden">
-                  <img
-                    src={item.image}
-                    alt={item.title}
-                    className="w-full h-full object-cover"
-                  />
-                  <span className={`absolute bottom-3 left-4 text-xs px-3 py-1 rounded-full ${item.tag}`}>
+                <div className="relative h-44">
+                  <img src={item.image} className="h-full w-full object-cover" alt={item.title} loading="lazy" decoding="async" width="800" height="176" />
+                  <span className={`absolute bottom-3 left-4 rounded-full px-3 py-1 text-xs font-medium ${item.tag}`}>
                     {item.industry}
                   </span>
                 </div>
-
                 <div className="p-5">
-                  <h3 className="font-semibold mb-2">{item.title}</h3>
-                  <p className="text-sm text-gray-500 mb-4">{item.desc}</p>
-                  <div className="text-xs bg-emerald-50 text-emerald-700 px-3 py-2 rounded-lg">
+                  <h3 className="mb-2 font-semibold text-gray-900 dark:text-white">{item.title}</h3>
+                  <p className="mb-4 text-sm text-gray-600 dark:text-gray-300">{item.desc}</p>
+                  <div className="flex items-center gap-2 rounded-lg bg-emerald-50 px-3 py-2 text-xs font-medium text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400">
+                    <span className="h-2 w-2 rounded-full bg-emerald-500" />
                     {item.result}
                   </div>
                 </div>
               </motion.div>
             </Link>
           ))}
-
           <Testimonials limit={2} />
         </div>
-      </section>
-
-      <section className="py-20">
-        <div className="mx-auto max-w-4xl px-6">
-          <h2 className="mb-8 text-center text-3xl font-bold text-gray-900 dark:text-white">
-            Why Choose DBSol for Healthcare ERP?
-          </h2>
-          <p className="mb-8 text-center leading-relaxed text-gray-600 dark:text-gray-300">
-            DBSol brings Microsoft Dynamics 365 implementation experience to
-            healthcare business processes. We work with your stakeholders to
-            define practical scope, connect relevant workflows and plan
-            adoption around your operational requirements.
-          </p>
-          <div className="grid gap-4 sm:grid-cols-2">
-            {["Healthcare-focused process discovery", "ERP configuration aligned to agreed requirements", "Data migration and integration planning", "User training and post-go-live support"].map((item) => (
-              <div key={item} className="rounded-xl bg-white p-5 text-gray-700 shadow-sm dark:bg-gray-800 dark:text-gray-200">{item}</div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-white py-20 dark:bg-gray-800">
-        <div className="mx-auto max-w-4xl px-6">
-          <h2 className="mb-8 text-center text-3xl font-bold text-gray-900 dark:text-white">Frequently Asked Questions</h2>
-          <div className="space-y-4">
-            {healthcareFaqs.map(({ q, a }) => (
-              <details key={q} className="rounded-xl border border-gray-200 p-5 dark:border-gray-700">
-                <summary className="cursor-pointer font-semibold text-gray-900 dark:text-white">{q}</summary>
-                <p className="mt-3 leading-relaxed text-gray-600 dark:text-gray-300">{a}</p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className="py-32 text-center bg-indigo-700 dark:bg-gray-800">
-        <h2 className="text-3xl font-bold text-white">
-          Transform Healthcare with Digital Innovation
-        </h2>
-        <p className="mt-4 text-blue-100 max-w-2xl mx-auto">
-          Improve patient care, streamline operations, and secure healthcare
-          data with modern digital platforms.
-        </p>
-
-        <Link
-          to="/contact-us/"
-          className="inline-block mt-10 px-10 py-4 bg-white text-blue-700 font-semibold rounded-lg hover:bg-gray-100 transition"
-        >
-          Talk to Our Experts
-        </Link>
       </section>
 
       <Footer />

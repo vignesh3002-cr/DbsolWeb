@@ -31,10 +31,10 @@ export default function ResourceLibraryPage() {
           </div>
         </section>
 
-        <ERPImplementationProcess />
         <div id="resources">
           <ResourceDownloads />
         </div>
+        <ERPImplementationProcess />
         <section className="bg-gray-50 px-4 py-12 dark:bg-gray-900 sm:px-6 sm:py-16">
           <div className="mx-auto max-w-4xl">
             <h2 className="text-3xl font-bold text-gray-900 dark:text-white">

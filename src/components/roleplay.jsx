@@ -37,32 +37,32 @@ const RoleplayScenario = () => {
     {
         type: "expert",
       text: `Greetings! How may I help you?`,
-      image: "/images/explainer.png"
+      image: "/images/explainer.jpg"
     },
     {  
     type: "client",
       text: `We’ve invested a lot in this ERP system. The features look great, but honestly… our team is still using Excel. Adoption is low.`,
-      image: "/images/client.png"
+      image: "/images/client.jpg"
     },
     {
       type: "expert",
       text: `That’s actually very common. The real challenge isn’t the system—it’s people...`,
-      image: "/images/explainer.png"
+      image: "/images/explainer.jpg"
     },
     {
       type: "client",
       text: `What do you mean?`,
-      image: "/images/client.png"
+      image: "/images/client.jpg"
     },
     {
       type: "expert",
       text: `Even the best ERP systems fail if employees don’t use them properly. This is what we call the Adoption Gap—the gap between implementing a system and actually using it effectively`,
-      image: "/images/explainer.png"
+      image: "/images/explainer.jpg"
     },
     {
       type: "client",
       text: `So how do we fix that?`,
-      image: "/images/client.png"
+      image: "/images/client.jpg"
     },
     {
       type: "expert",
@@ -75,12 +75,12 @@ const RoleplayScenario = () => {
               We identify ‘power users’ in your team to drive adoption internally,
 
               And most importantly, we align the system with how your team actually works.`,
-      image: "/images/explainer.png"
+      image: "/images/explainer.jpg"
     },
     {
       type: "client",
       text: `And how does this help us at the leadership level?`,
-      image: "/images/client.png"
+      image: "/images/client.jpg"
     },
     {
       type: "expert",
@@ -91,12 +91,12 @@ const RoleplayScenario = () => {
               ROI on your ERP investment actually shows up
 
               That’s what wins over the C-suite—not just implementation, but measurable business impact.`,
-      image: "/images/explainer.png"
+      image: "/images/explainer.jpg"
     },
     {
       type: "client",
       text: `Alright… that makes sense. But from my perspective, what do I actually gain?`,
-      image: "/images/clientlast.png"
+      image: "/images/clientlast.jpg"
     },
     {
       type: "expert",
@@ -107,17 +107,17 @@ You’ll have a real-time executive view showing where performance is dipping, w
 And after go-live, we stay with you through our Hyper-care phase—ensuring your team is supported, the system is optimized, and everything runs smoothly.
 
 We don’t just implement. We make sure it works.`,
-      image: "/images/explainer.png"
+      image: "/images/explainer.jpg"
     },
     {
       type: "client",
       text: `Alright… Thanks for the Explaination`,
-      image: "/images/clientlast.png"
+      image: "/images/clientlast.jpg"
     },
     {
       type: "expert",
       text: `Welcome`,
-      image: "/images/explainer.png"
+      image: "/images/explainer.jpg"
     }
   ];
 
@@ -161,7 +161,11 @@ We don’t just implement. We make sure it works.`,
 
                   {/* Expert Image */}
                   {item.type === "expert" && (
-                    <img src={item.image} className="w-12 md:w-20 lg:w-36" />
+                    <img
+                      src={item.image}
+                      alt="ERP adoption expert"
+                      className="w-12 md:w-20 lg:w-36 shrink-0 object-contain"
+                    />
                   )}
 
                   {/* Chat Bubble */}
@@ -189,7 +193,11 @@ We don’t just implement. We make sure it works.`,
 
                   {/* Client Image */}
                   {item.type === "client" && (
-                    <img src={item.image} className="w-12 md:w-20 lg:w-28 lg:w-36" />
+                    <img
+                      src={item.image}
+                      alt="Client"
+                      className="w-12 md:w-20 lg:w-36 shrink-0 object-contain"
+                    />
                   )}
 
                 </motion.div>

@@ -152,10 +152,10 @@ processes and building integrated reporting systems.
         <div className="mx-auto max-w-6xl px-6">
           <div className="grid gap-12 lg:grid-cols-2">
             <div>
-              <h2 className="mb-5 text-3xl font-bold text-gray-900 dark:text-white lg:text-3xl">
+              <h2 className="mb-5 text-2xl font-bold text-gray-900 dark:text-white lg:text-3xl">
                  Common Challenges in Finance and Banking Operations
               </h2>
-              <ul className="space-y-4 text-lg text-gray-700 dark:text-gray-200">
+              <ul className="space-y-4 text-md text-gray-700 dark:text-gray-200">
                 {challenges.map((challenge) => (
                   <li key={challenge}>
                     <span>{challenge}</span>
@@ -171,7 +171,7 @@ processes and building integrated reporting systems.
                   Why finance teams struggle
                 </h3>
               </div>
-              <p className="text-lg leading-8 text-gray-600 dark:text-gray-300">
+              <p className="text-md leading-8 text-gray-600 dark:text-gray-300">
                 Many organizations still operate with fragmented systems for accounting, approvals, reporting, and controls. This creates delays, inconsistent data, weak governance, and difficulty meeting compliance requirements in a fast-moving market.
               </p>
             </div>
@@ -181,7 +181,7 @@ processes and building integrated reporting systems.
 
       <section className="bg-slate-50 py-20 dark:bg-gray-900">
         <div className="mx-auto max-w-6xl px-6">
-          <h2 className="mb-10 text-center text-3xl font-bold text-gray-900 dark:text-white lg:text-3xl">
+          <h2 className="mb-10 text-center text-2xl font-bold text-gray-900 dark:text-white lg:text-3xl">
              How Dynamics 365 Improves Financial Visibility
           </h2>
 
@@ -197,7 +197,7 @@ processes and building integrated reporting systems.
                 className="rounded-2xl bg-white p-8 shadow-sm ring-1 ring-slate-200 dark:bg-gray-800 dark:ring-slate-700"
               >
                 <FaChartLine className="mb-4 text-3xl text-blue-600" />
-                <p className="text-lg leading-7 text-gray-700 dark:text-gray-200">{item}</p>
+                <p className="text-md leading-7 text-gray-700 dark:text-gray-200">{item}</p>
               </motion.div>
             ))}
           </div>
@@ -206,7 +206,7 @@ processes and building integrated reporting systems.
 
       <section className="py-20">
         <div className="mx-auto max-w-6xl px-6">
-          <h2 className="mb-12 text-3xl font-bold text-gray-900 dark:text-white lg:text-3xl">
+          <h2 className="mb-12 text-2xl font-bold text-gray-900 dark:text-white lg:text-3xl">
             Financial Management and Banking Capabilities
           </h2>
 
@@ -217,7 +217,7 @@ processes and building integrated reporting systems.
                 <div key={item.title} className="rounded-2xl bg-white p-8 shadow-lg dark:bg-gray-800">
                   <Icon className="mb-5 text-3xl text-blue-600" />
                   <h3 className="mb-3 text-xl font-bold text-gray-900 dark:text-white">{item.title}</h3>
-                  <p className="text-base leading-7 text-gray-600 dark:text-gray-300">{item.desc}</p>
+                  <p className="text-md leading-7 text-gray-600 dark:text-gray-300">{item.desc}</p>
                 </div>
               )
             })}
@@ -227,7 +227,7 @@ processes and building integrated reporting systems.
 
       <section className="bg-white py-20 dark:bg-gray-800">
         <div className="mx-auto max-w-6xl px-6">
-          <h2 className="mb-12 text-3xl font-bold text-gray-900 dark:text-white lg:text-3xl">
+          <h2 className="mb-12 text-2xl font-bold text-gray-900 dark:text-white lg:text-3xl">
              Compliance, Security, and Data Control
           </h2>
 
@@ -248,7 +248,7 @@ processes and building integrated reporting systems.
 
       <section className="bg-slate-50 py-20 dark:bg-gray-900">
         <div className="mx-auto max-w-6xl px-6">
-          <h2 className="mb-10 text-center text-3xl font-bold text-gray-900 dark:text-white lg:text-3xl">
+          <h2 className="mb-10 text-center text-2xl font-bold text-gray-900 dark:text-white lg:text-3xl">
            Our Implementation Approach
           </h2>
           <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-5">
@@ -266,7 +266,7 @@ processes and building integrated reporting systems.
 
       <section className="mx-auto max-w-6xl px-6 py-20">
         <div className="mb-10 flex items-center justify-between gap-4">
-          <h2 className="text-3xl font-bold text-gray-900 dark:text-white lg:text-3xl">
+          <h2 className="text-2xl font-bold text-gray-900 dark:text-white lg:text-3xl">
              Frequently Asked Questions
           </h2>
           <div className="hidden items-center gap-2 text-blue-600 md:flex">
@@ -290,7 +290,7 @@ processes and building integrated reporting systems.
           <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
             <div>
               <p className="mb-2 text-sm font-semibold uppercase tracking-[0.2em] text-blue-100">Financial transformation</p>
-              <h2 className="text-3xl font-bold">Ready to modernize your finance operations?</h2>
+              <h2 className="text-2xl font-bold">Ready to modernize your finance operations?</h2>
             </div>
             <Link
               to="/contact-us/"
@@ -304,7 +304,7 @@ processes and building integrated reporting systems.
 
       <section id="case-studies" className="mx-auto max-w-5xl px-6 pb-20">
         <p className="mb-2 text-xs font-medium uppercase tracking-[2px] text-gray-500">Case Study</p>
-        <h2 className="mb-8 text-3xl font-bold text-gray-900 dark:text-white">Featured Project</h2>
+        <h2 className="mb-8 text-2xl font-bold text-gray-900 dark:text-white">Featured Project</h2>
 
         <div className="grid gap-6">
           {cases.map((item, index) => (

@@ -9,11 +9,20 @@ import {
   FaBoxes,
   FaChartLine,
   FaRobot,
-  FaTruck
+  FaTruck,
+  FaClipboardList,
+  FaCog,
+  FaArrowRight,
 } from "react-icons/fa"
 import { HashLink } from "react-router-hash-link"
 
 export default function Manufacturing() {
+  const challenges = [
+    "Lack of real-time shop-floor visibility",
+    "Disconnected ERP and production systems",
+    "Inefficient production planning",
+    "Rising operational and logistics costs",
+  ]
 
   const solutions = [
     {
@@ -47,18 +56,45 @@ export default function Manufacturing() {
       desc: "Integrate robotics and automation for faster, safer operations.",
     },
   ]
-  
-const cases = [
-  {
-    id: "manufacturing",
-    title: "Manufacturing ERP Implementation",
-    industry: "Manufacturing",
-    desc: "Implemented Dynamics 365 to unify plant-floor and finance systems.",
-    result: "40% improvement in operational efficiency",
-    image: "/images/Manufacturing.jpg",
-    tag: "bg-blue-200 text-blue-900",
-  },
-]
+
+  const implementationSteps = [
+    "Business process assessment and production requirement mapping",
+    "ERP and production workflow design",
+    "System configuration, integrations, and workflow testing",
+    "Data migration and user training",
+    "Go-live support and continuous optimization",
+  ]
+
+  const faqs = [
+    {
+      q: "How can Dynamics 365 support manufacturing operations?",
+      a: "Dynamics 365 can connect production, inventory, finance, and supply chain workflows to improve operational visibility and coordination.",
+    },
+    {
+      q: "Can manufacturing systems be integrated with ERP?",
+      a: "Integration requirements depend on the systems and processes in place. DBSol can assess those requirements and plan relevant connections during implementation.",
+    },
+    {
+      q: "Can Dynamics 365 help improve production planning?",
+      a: "Connected production and inventory information can support planning and scheduling decisions. The solution should be configured around each manufacturer's processes and requirements.",
+    },
+    {
+      q: "Do you provide support after go-live?",
+      a: "Yes. DBSol provides post-go-live support, training, and optimization to help teams continue improving their operations.",
+    },
+  ]
+
+  const cases = [
+    {
+      id: "manufacturing",
+      title: "Manufacturing ERP Implementation",
+      industry: "Manufacturing",
+      desc: "Implemented Dynamics 365 to unify plant-floor and finance systems.",
+      result: "40% improvement in operational efficiency",
+      image: "/images/Manufacturing.jpg",
+      tag: "bg-blue-200 text-blue-900",
+    },
+  ]
 
   return (
     <div className="bg-gray-50 dark:bg-gray-900">
@@ -85,8 +121,7 @@ const cases = [
           </motion.h1>
 
           <p className="mt-6 text-md text-gray-200 max-w-2xl">
-            Transform your manufacturing operations with intelligent platforms,
-            real-time insights, and connected supply chains.
+            DBSol Technologies helps manufacturing organisations streamline production processes, optimise supply chains and improve operational efficiency through intelligent digital solutions and real-time insights.
           </p>
 
           <div className="mt-10 flex gap-4">
@@ -106,86 +141,161 @@ const cases = [
         </div>
       </section>
 
-      {/* VALUE STRIP */}
-      <section className="py-20 bg-white dark:bg-gray-800">
-        <div className="max-w-6xl mx-auto px-6 grid md:grid-cols-3 gap-10 text-center">
-          {[
-            ["40%+", "Efficiency Improvement"],
-            ["30%+", "Inventory Reduction"],
-            ["99%", "Operational Visibility"],
-          ].map((item, i) => (
-            <div key={i}>
-              <p className="text-4xl font-bold text-blue-600">{item[0]}</p>
-              <p className="mt-2 text-gray-600 dark:text-gray-300">{item[1]}</p>
+      <section className="bg-white py-16 dark:bg-gray-800">
+        <div className="mx-auto max-w-6xl px-6">
+          <div className="grid gap-12 lg:grid-cols-2">
+            <div>
+              <h2 className="mb-5 text-2xl font-bold text-gray-900 dark:text-white lg:text-3xl">
+                Common Challenges in Manufacturing Operations
+              </h2>
+              <ul className="space-y-4 text-md text-gray-700 dark:text-gray-200">
+                {challenges.map((challenge) => (
+                  <li key={challenge}>{challenge}</li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="rounded-3xl bg-slate-50 p-8 shadow-sm ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-700">
+              <div className="mb-5 flex items-center gap-3">
+                <FaClipboardList className="text-2xl text-blue-600" />
+                <h3 className="text-2xl font-bold text-gray-900 dark:text-white">
+                  Why manufacturing workflows lose visibility
+                </h3>
+              </div>
+              <p className="text-md leading-8 text-gray-600 dark:text-gray-300">
+                Disconnected production, inventory and finance systems make it
+                harder to coordinate planning, track activity across facilities
+                and respond to operational changes. Connected workflows provide
+                teams with a clearer view of manufacturing performance.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-slate-50 py-20 dark:bg-gray-900">
+        <div className="mx-auto max-w-6xl px-6">
+          <h2 className="mb-10 text-center text-2xl font-bold text-gray-900 dark:text-white lg:text-3xl">
+            How Dynamics 365 Improves Manufacturing Visibility
+          </h2>
+          <div className="grid gap-6 md:grid-cols-3">
+            {[
+              "Connect production, inventory and finance information across operations",
+              "Improve visibility into production plans and inventory levels",
+              "Use operational data to support forecasting and decision-making",
+            ].map((item) => (
+              <motion.div
+                whileHover={{ y: -4 }}
+                key={item}
+                className="rounded-2xl bg-white p-8 shadow-sm ring-1 ring-slate-200 dark:bg-gray-800 dark:ring-slate-700"
+              >
+                <FaChartLine className="mb-4 text-3xl text-blue-600" />
+                <p className="text-md leading-7 text-gray-700 dark:text-gray-200">{item}</p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-20">
+        <div className="mx-auto max-w-6xl px-6">
+          <h2 className="mb-12 text-2xl font-bold text-gray-900 dark:text-white lg:text-3xl">
+            Production and Inventory Management
+          </h2>
+          <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-3">
+            {solutions.slice(0, 3).map((item) => {
+              const Icon = item.icon
+              return (
+                <div key={item.title} className="rounded-2xl bg-white p-8 shadow-lg dark:bg-gray-800">
+                  <Icon className="mb-5 text-3xl text-blue-600" />
+                  <h3 className="mb-3 text-xl font-bold text-gray-900 dark:text-white">{item.title}</h3>
+                  <p className="text-md leading-7 text-gray-600 dark:text-gray-300">{item.desc}</p>
+                </div>
+              )
+            })}
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-white py-20 dark:bg-gray-800">
+        <div className="mx-auto max-w-6xl px-6">
+          <h2 className="mb-12 text-2xl font-bold text-gray-900 dark:text-white lg:text-3xl">
+            Supply Chain and Operational Intelligence
+          </h2>
+          <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-3">
+            {solutions.slice(3).map((item) => {
+              const Icon = item.icon
+              return (
+                <div key={item.title} className="rounded-2xl bg-slate-50 p-8 shadow-sm ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-700">
+                  <Icon className="mb-5 text-3xl text-blue-600" />
+                  <h3 className="mb-3 text-xl font-bold text-gray-900 dark:text-white">{item.title}</h3>
+                  <p className="text-base leading-7 text-gray-600 dark:text-gray-300">{item.desc}</p>
+                </div>
+              )
+            })}
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-slate-50 py-20 dark:bg-gray-900">
+        <div className="mx-auto max-w-6xl px-6">
+          <h2 className="mb-10 text-center text-2xl font-bold text-gray-900 dark:text-white lg:text-3xl">
+            Our Implementation Approach
+          </h2>
+          <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-5">
+            {implementationSteps.map((step, index) => (
+              <div key={step} className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200 dark:bg-gray-800 dark:ring-slate-700">
+                <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-full bg-blue-100 text-sm font-bold text-blue-700 dark:bg-blue-900/30 dark:text-blue-300">
+                  {index + 1}
+                </div>
+                <p className="text-base leading-7 text-gray-700 dark:text-gray-200">{step}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-6 py-20">
+        <div className="mb-10 flex items-center justify-between gap-4">
+          <h2 className="text-2xl font-bold text-gray-900 dark:text-white lg:text-3xl">
+            Frequently Asked Questions
+          </h2>
+          <div className="hidden items-center gap-2 text-blue-600 md:flex">
+            <FaCog />
+            <span className="font-medium">Manufacturing ERP expertise</span>
+          </div>
+        </div>
+        <div className="space-y-5">
+          {faqs.map((faq) => (
+            <div key={faq.q} className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200 dark:bg-gray-800 dark:ring-slate-700">
+              <h3 className="mb-2 text-lg font-bold text-gray-900 dark:text-white">{faq.q}</h3>
+              <p className="text-base leading-7 text-gray-600 dark:text-gray-300">{faq.a}</p>
             </div>
           ))}
         </div>
       </section>
 
-      {/* CHALLENGES */}
-      <section className="py-24  ">
-        <div className="max-w-6xl mx-auto px-6">
-          <h2 className="text-3xl font-bold text-gray-900 dark:text-white text-center mb-16">
-            Manufacturing Challenges We Solve
-          </h2>
-
-          <div className="grid md:grid-cols-2 gap-8">
-            {[
-              "Lack of real-time shop-floor visibility",
-              "Disconnected ERP and production systems",
-              "Inefficient production planning",
-              "Rising operational and logistics costs",
-            ].map((c, i) => (
-              <motion.div
-                key={i}
-                whileHover={{ y: -4 }}
-                className="p-8 rounded-2xl bg-white dark:bg-gray-800 shadow-lg"
-              >
-                <p className="text-gray-700 dark:text-gray-300 text-lg">
-                  {c}
-                </p>
-              </motion.div>
-            ))}
+      <section className="mx-auto max-w-6xl px-6 pb-20">
+        <div className="rounded-3xl bg-gradient-to-r from-blue-700 to-indigo-700 p-10 text-white shadow-xl">
+          <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+            <div>
+              <p className="mb-2 text-sm font-semibold uppercase tracking-[0.2em] text-blue-100">Manufacturing transformation</p>
+              <h2 className="text-2xl font-bold">Ready to modernize your manufacturing operations?</h2>
+            </div>
+            <Link
+              to="/contact-us/"
+              className="inline-flex items-center justify-center gap-2 rounded-lg bg-white px-6 py-3 font-semibold text-blue-700 transition hover:bg-blue-50"
+            >
+              Talk to Our Experts <FaArrowRight />
+            </Link>
           </div>
         </div>
       </section>
 
-      {/* SOLUTIONS */}
-      <section className="py-28 bg-white dark:bg-gray-900">
-        <div className="max-w-6xl mx-auto px-6">
-          <h2 className="text-3xl font-bold text-gray-900 dark:text-white text-center mb-20">
-            Our Manufacturing Capabilities
-          </h2>
-
-          <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
-            {solutions.map((item, i) => (
-              <motion.div
-                whileHover={{ scale: 1.04 }}
-                key={i}
-                className="rounded-2xl p-8 bg-white/10 backdrop-blur-lg border border-white/20 text-black dark:text-white text-center shadow-lg"
-              >
-                <div className="text-3xl text-blue-400 mb-4">
-                  {item.icon}
-                </div>
-                <h3 className="text-xl font-semibold mb-3">
-                  {item.title}
-                </h3>
-                <p className="text-gray-500 dark:text-gray-300 text-sm leading-relaxed">
-                  {item.desc}
-                </p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CASE STUDY CARD */}
-      <section
-      id="case-studies"
-      className="py-16 max-w-5xl mx-auto px-6">
-        <p className="text-xs tracking-[2px] uppercase text-gray-900 dark:text-gray-500 font-medium mb-2">Case Study</p>
-        <h2 className="text-3xl font-bold text-gray-800 dark:text-white mb-8">Featured Project</h2>
-        <div className="grid gap-5 md:grid-cols-1">
+      <section id="case-studies" className="mx-auto max-w-5xl px-6 pb-20">
+        <p className="mb-2 text-xs font-medium uppercase tracking-[2px] text-gray-500">Case Study</p>
+        <h2 className="mb-8 text-2xl font-bold text-gray-900 dark:text-white">Featured Project</h2>
+        <div className="grid gap-6">
           {cases.map((item, index) => (
             <Link to={`/case-studies/${item.id}/`} key={item.id}>
               <motion.div
@@ -193,57 +303,27 @@ const cases = [
                 whileInView={{ opacity: 1, y: 0 }}
                 whileHover={{ y: -4 }}
                 transition={{ duration: 0.3, delay: index * 0.1 }}
-                className="bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow"
+                className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm hover:shadow-md dark:border-gray-700 dark:bg-gray-800"
               >
-                <div className="relative h-44 overflow-hidden">
-                  <img
-                    src={item.image}
-                    alt={item.title}
-                    className="w-full h-full object-cover"
-                  />
-                  <div className="absolute inset-0 bg-black/10" />
-                  <span className={`absolute bottom-3 left-4 text-xs font-medium px-3 py-1 rounded-full ${item.tag}`}>
+                <div className="relative h-44">
+                  <img src={item.image} className="h-full w-full object-cover" alt={item.title} loading="lazy" decoding="async" width="800" height="176" />
+                  <span className={`absolute bottom-3 left-4 rounded-full px-3 py-1 text-xs font-medium ${item.tag}`}>
                     {item.industry}
                   </span>
                 </div>
                 <div className="p-5">
-                  <h3 className="text-base font-semibold text-gray-800 dark:text-gray-100 mb-2 leading-snug">
-                    {item.title}
-                  </h3>
-                  <p className="text-sm text-gray-600 dark:text-gray-400 mb-4 leading-relaxed">
-                    {item.desc}
-                  </p>
-                  <div className="flex items-center gap-2 bg-emerald-50 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-400 text-xs font-medium px-3 py-2 rounded-lg">
-                    <span className="w-2 h-2 rounded-full bg-emerald-500 flex-shrink-0" />
+                  <h3 className="mb-2 font-semibold text-gray-900 dark:text-white">{item.title}</h3>
+                  <p className="mb-4 text-sm text-gray-600 dark:text-gray-300">{item.desc}</p>
+                  <div className="flex items-center gap-2 rounded-lg bg-emerald-50 px-3 py-2 text-xs font-medium text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400">
+                    <span className="h-2 w-2 rounded-full bg-emerald-500" />
                     {item.result}
                   </div>
-                  <br></br>
-                  
                 </div>
-                
               </motion.div>
             </Link>
           ))}
           <Testimonials limit={2} />
         </div>
-      </section>
-
-
-      {/* CTA */}
-      <section className="py-32 text-center bg-indigo-700 dark:bg-gray-800">
-        <h2 className="text-3xl font-bold text-white">
-          Ready to Transform Manufacturing?
-        </h2>
-        <p className="mt-4 text-blue-100 max-w-2xl mx-auto">
-          Let’s modernize your factories, optimize operations, and drive measurable business outcomes.
-        </p>
-
-        <Link
-          to="/contact-us/"
-          className="inline-block mt-10 px-10 py-4 bg-white text-blue-700 font-semibold rounded-lg hover:bg-gray-100 transition"
-        >
-          Start Your Transformation
-        </Link>
       </section>
 
       <Footer />

@@ -14,3 +14,9 @@ The React Compiler is not enabled on this template because of its impact on dev 
 ## Expanding the ESLint configuration
 
 If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+
+## Employee portal ID sign-in
+
+Apply the SQL migrations in `supabase/migrations` to your Supabase project. Employees sign in with their `employee.emp_id`; the migration `20261124101100_admin_login_id.sql` assigns IDs to existing admin records and generates IDs for new ones.
+
+Set `SUPABASE_SERVICE_ROLE_KEY` in `Backend/.env` for the backend's account-ID lookup. Keep this key server-side; do not add it to a `VITE_` variable or expose it in the frontend.

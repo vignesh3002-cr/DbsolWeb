@@ -1,4 +1,4 @@
-import { Link, useParams } from "react-router-dom";
+import { Link, Navigate, useParams } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
@@ -6,9 +6,148 @@ import { insightsArticles, insightsAuthor } from "../data/insightsArticles";
 
 const siteUrl = "https://www.dbsoltechnologies.com";
 
+function ArticleContent({ content, depth = 0 }) {
+  const subheadingClass =
+    depth === 0
+      ? "mt-7 text-xl font-bold leading-snug sm:text-2xl"
+      : "mt-5 text-lg font-bold leading-snug sm:text-xl";
+
+  return (
+    <>
+      {content.paragraphs?.map((paragraph, index) => (
+        <p
+          key={`${index}-${paragraph}`}
+          className="mt-4 text-base leading-7 text-gray-700 dark:text-gray-300"
+        >
+          {paragraph}
+        </p>
+      ))}
+
+      {content.bullets && (
+        <ul className="mt-4 list-disc space-y-2 pl-6 text-base leading-7 text-gray-700 dark:text-gray-300">
+          {content.bullets.map((bullet) => (
+            <li key={bullet}>{bullet}</li>
+          ))}
+        </ul>
+      )}
+
+      {content.orderedItems && (
+        <ol className="mt-4 list-decimal space-y-2 pl-6 text-base leading-7 text-gray-700 dark:text-gray-300">
+          {content.orderedItems.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ol>
+      )}
+
+      {content.impact && (
+        <p className="mt-5 rounded-xl border-l-4 border-amber-500 bg-amber-50 p-4 text-base leading-7 text-gray-800 dark:bg-amber-950/30 dark:text-gray-200">
+          <strong>The impact: </strong>
+          {content.impact}
+        </p>
+      )}
+
+      {content.solution && (
+        <p className="mt-3 rounded-xl border-l-4 border-blue-600 bg-blue-50 p-4 text-base leading-7 text-gray-800 dark:bg-gray-900 dark:text-gray-200">
+          <strong>The solution: </strong>
+          {content.solution}
+        </p>
+      )}
+
+      {content.table && (
+        <div
+          className="mt-5 overflow-x-auto rounded-xl border border-gray-200 dark:border-gray-700"
+          role="region"
+          aria-label={content.table.caption}
+          tabIndex={0}
+        >
+          <table className="w-full min-w-[52rem] border-collapse text-left text-sm">
+            {content.table.caption && (
+              <caption className="sr-only">{content.table.caption}</caption>
+            )}
+            <thead className="bg-gray-100 text-gray-900 dark:bg-gray-800 dark:text-white">
+              <tr>
+                {content.table.headers.map((header) => (
+                  <th
+                    key={header}
+                    scope="col"
+                    className="px-4 py-3 font-semibold"
+                  >
+                    {header}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-gray-200 dark:divide-gray-700">
+              {content.table.rows.map((row, rowIndex) => (
+                <tr
+                  key={rowIndex}
+                  className="text-gray-700 dark:text-gray-300"
+                >
+                  {row.map((cell, cellIndex) => (
+                    <td key={cellIndex} className="px-4 py-3 align-top">
+                      {cell}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+
+      {content.followUp && (
+        <p className="mt-4 text-base leading-7 text-gray-700 dark:text-gray-300">
+          {content.followUp}
+        </p>
+      )}
+
+      {content.callout && (
+        <p className="mt-5 rounded-xl border-l-4 border-blue-600 bg-blue-50 p-4 text-base leading-7 text-gray-800 dark:bg-gray-900 dark:text-gray-200">
+          <strong>{content.callout.label}: </strong>
+          {content.callout.text}
+        </p>
+      )}
+
+      {content.links && (
+        <ul className="mt-4 space-y-2">
+          {content.links.map((item) => (
+            <li key={item.url}>
+              <a
+                href={item.url}
+                target="_blank"
+                rel="noreferrer"
+                className="font-medium text-blue-700 underline underline-offset-2 hover:text-blue-900 dark:text-blue-300 dark:hover:text-blue-200"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {content.subsections?.map((subsection) => (
+        <div key={subsection.heading}>
+          {depth === 0 ? (
+            <h3 className={subheadingClass}>{subsection.heading}</h3>
+          ) : (
+            <h4 className={subheadingClass}>{subsection.heading}</h4>
+          )}
+          <ArticleContent content={subsection} depth={depth + 1} />
+        </div>
+      ))}
+    </>
+  );
+}
+
 export default function BlogArticle() {
   const { slug } = useParams();
-  const article = insightsArticles.find((item) => item.slug === slug);
+  const article = insightsArticles.find(
+    (item) => item.slug === slug || item.legacySlugs?.includes(slug),
+  );
+
+  if (article && slug !== article.slug) {
+    return <Navigate to={`/blogs/${article.slug}/`} replace />;
+  }
 
   if (!article) {
     return (
@@ -39,8 +178,9 @@ export default function BlogArticle() {
       "@id": articleUrl,
     },
     headline: article.title,
-    description: article.excerpt,
+    description: article.metaDescription || article.excerpt,
     image: [`${siteUrl}${article.image}`],
+    keywords: article.metaKeywords?.join(", "),
     datePublished: article.published,
     dateModified: article.published,
     author: {
@@ -62,9 +202,12 @@ export default function BlogArticle() {
   return (
     <div className="min-h-screen bg-white text-gray-900 dark:bg-gray-950 dark:text-white">
       <Helmet>
-        <title>{article.title} | DBSol Technologies</title>
-        <meta name="description" content={article.excerpt} />
-        <link rel="canonical" href={articleUrl} />
+        {article.metaKeywords && (
+          <meta
+            name="keywords"
+            content={article.metaKeywords.join(", ")}
+          />
+        )}
         <script type="application/ld+json">
           {JSON.stringify(articleSchema)}
         </script>
@@ -110,26 +253,27 @@ export default function BlogArticle() {
 
         <div className="mx-auto grid max-w-6xl gap-10 px-4 py-10 sm:px-6 sm:py-14 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-16">
           <article className="min-w-0">
+            {article.introductionTitle && (
+              <h2 className="mb-4 text-2xl font-bold leading-snug text-gray-900 dark:text-white sm:text-3xl">
+                {article.introductionTitle}
+              </h2>
+            )}
+
+            {article.introduction?.map((paragraph, index) => (
+              <p
+                key={`${index}-${paragraph}`}
+                className="mb-4 text-base leading-7 text-gray-700 dark:text-gray-300"
+              >
+                {paragraph}
+              </p>
+            ))}
+
             {article.sections.map((section) => (
               <section key={section.heading} className="mb-10 last:mb-0">
                 <h2 className="text-2xl font-bold leading-snug sm:text-3xl">
                   {section.heading}
                 </h2>
-                {section.paragraphs.map((paragraph) => (
-                  <p
-                    key={paragraph}
-                    className="mt-4 text-base leading-7 text-gray-700 dark:text-gray-300"
-                  >
-                    {paragraph}
-                  </p>
-                ))}
-                {section.bullets && (
-                  <ul className="mt-4 list-disc space-y-2 pl-6 text-base leading-7 text-gray-700 dark:text-gray-300">
-                    {section.bullets.map((bullet) => (
-                      <li key={bullet}>{bullet}</li>
-                    ))}
-                  </ul>
-                )}
+                <ArticleContent content={section} />
               </section>
             ))}
 

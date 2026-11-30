@@ -19,10 +19,18 @@ export async function apiRequest(path, { method = "GET", body, auth = true } = {
     headers,
     body: body === undefined ? undefined : JSON.stringify(body),
   });
-  const result = await response.json();
+  const contentType = response.headers.get("content-type") || "";
+  const result = contentType.includes("application/json")
+    ? await response.json()
+    : null;
 
   if (!response.ok) {
-    throw new Error(result.message || "The backend request failed.");
+    throw new Error(
+      result?.message ||
+      (response.status === 0
+        ? "The backend is unavailable."
+        : `The backend request failed (${response.status}).`),
+    );
   }
 
   return result;

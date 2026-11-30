@@ -1,27 +1,28 @@
 import { useEffect, useState } from "react";
-import { ArrowLeft, ArrowRight, LockKeyhole, Mail } from "lucide-react";
+import { ArrowLeft, ArrowRight, LockKeyhole, UserRound } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import { apiRequest } from "../../lib/api";
 import { getSupabaseClient, isSupabaseConfigured } from "../../lib/supabase";
 
 export default function Login() {
-  const [email, setEmail] = useState("");
+  const [loginId, setLoginId] = useState("");
   const [password, setPassword] = useState("");
   const [rememberMe, setRememberMe] = useState(false);
   const [error, setError] = useState("");
   const navigate = useNavigate();
 
   useEffect(() => {
-    const rememberedEmail = localStorage.getItem("rememberedEmail");
+    const rememberedLoginId = localStorage.getItem("rememberedLoginId");
+    localStorage.removeItem("rememberedEmail");
 
-    if (rememberedEmail) {
-      setEmail(rememberedEmail);
+    if (rememberedLoginId) {
+      setLoginId(rememberedLoginId);
       setRememberMe(true);
     }
   }, []);
 
-  const handleEmailChange = (event) => {
-    setEmail(event.target.value);
+  const handleLoginIdChange = (event) => {
+    setLoginId(event.target.value);
     setError("");
   };
 
@@ -38,13 +39,13 @@ export default function Login() {
       return;
     }
 
-    const enteredEmail = email.trim().toLowerCase();
+    const enteredLoginId = loginId.trim();
 
     try {
       const response = await apiRequest("/api/login", {
         method: "POST",
         auth: false,
-        body: { email: enteredEmail, password },
+        body: { loginId: enteredLoginId, password },
       });
 
       const { error: sessionError } = await getSupabaseClient().auth.setSession({
@@ -60,9 +61,9 @@ export default function Login() {
       localStorage.setItem("isAdmin", isAdmin ? "1" : "0");
 
       if (rememberMe) {
-        localStorage.setItem("rememberedEmail", enteredEmail);
+        localStorage.setItem("rememberedLoginId", enteredLoginId);
       } else {
-        localStorage.removeItem("rememberedEmail");
+        localStorage.removeItem("rememberedLoginId");
       }
 
       setError("");
@@ -70,8 +71,8 @@ export default function Login() {
     } catch (err) {
       console.error("Login error:", err);
       setError(
-        err.message === "Invalid login credentials"
-          ? "Invalid email or password"
+        err.message === "Invalid ID or password."
+          ? "Invalid ID or password"
           : err.message || "Unable to sign in. Check your Supabase setup and try again.",
       );
     }
@@ -135,20 +136,20 @@ export default function Login() {
           <form onSubmit={handleLogin} className="space-y-5">
             <div>
               <label
-                htmlFor="email"
+                htmlFor="loginId"
                 className="mb-2 block text-sm font-semibold text-slate-700"
               >
-                Email
+                Employee ID or Admin ID
               </label>
               <div className="relative">
-                <Mail className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400" />
+                <UserRound className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400" />
                 <input
-                  id="email"
-                  type="email"
-                  value={email}
-                  onChange={handleEmailChange}
-                  placeholder="Enter your email"
-                  autoComplete="email"
+                  id="loginId"
+                  type="text"
+                  value={loginId}
+                  onChange={handleLoginIdChange}
+                  placeholder="Enter your employee or admin ID"
+                  autoComplete="username"
                   required
                   className="w-full rounded-xl border border-slate-200 bg-slate-50 py-3.5 pl-12 pr-4 text-sm font-medium outline-none transition placeholder:text-slate-400 focus:border-blue-600 focus:bg-white focus:ring-4 focus:ring-blue-100"
                 />

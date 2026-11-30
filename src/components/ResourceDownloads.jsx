@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import emailjs from "emailjs-com";
+import { apiRequest } from "../lib/api";
 import { ArrowDownToLine, BookOpenCheck, ClipboardCheck, Rocket } from "lucide-react";
 
 const guides = [
@@ -31,10 +31,12 @@ export default function ResourceDownloads() {
   const form = useRef(null);
   const [selectedGuide, setSelectedGuide] = useState(null);
   const [status, setStatus] = useState("idle");
+  const [errorMessage, setErrorMessage] = useState("");
 
   const selectGuide = (guide) => {
     setSelectedGuide(guide);
     setStatus("idle");
+    setErrorMessage("");
   };
 
   const submitLead = (event) => {
@@ -44,20 +46,27 @@ export default function ResourceDownloads() {
     }
 
     setStatus("sending");
-    emailjs
-      .sendForm(
-        "service_zakxdhu",
-        "template_f8if95g",
-        form.current,
-        "WqsGjD4ltQ3Kgu4PA",
-      )
-      .then(
-        () => setStatus("sent"),
-        (error) => {
-          console.error("Failed to submit resource request:", error);
-          setStatus("error");
-        },
-      );
+    setErrorMessage("");
+    const formData = new FormData(form.current);
+
+    apiRequest("/api/resource-request", {
+      method: "POST",
+      auth: false,
+      body: {
+        name: formData.get("name"),
+        email: formData.get("email"),
+        company: formData.get("company"),
+        resourceName: selectedGuide.title,
+        consent: formData.get("consent"),
+      },
+    }).then(
+      () => setStatus("sent"),
+      (error) => {
+        console.error("Failed to submit resource request:", error);
+        setErrorMessage(error.message);
+        setStatus("error");
+      },
+    );
   };
 
   return (
@@ -68,7 +77,7 @@ export default function ResourceDownloads() {
             Free practical tools
           </p>
           <h2 className="mt-2 text-3xl font-bold text-gray-900 dark:text-white sm:text-4xl">
-            Downloadable ERP guides
+            Downloadable ERP Guides
           </h2>
           <p className="mt-3 leading-relaxed text-gray-600 dark:text-gray-300">
             Share a few details to access a checklist or guide for your ERP
@@ -213,7 +222,7 @@ export default function ResourceDownloads() {
             </div>
             {status === "error" && (
               <p role="alert" className="mt-4 text-sm font-medium text-red-700 dark:text-red-300">
-                We couldn’t submit your request. Please try again or{" "}
+                {errorMessage || "We couldn’t submit your request."} Please try again or{" "}
                 <Link to="/contact-us/" className="underline">
                   contact us
                 </Link>
