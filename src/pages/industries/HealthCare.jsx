@@ -103,12 +103,12 @@ export default function Healthcare() {
           <motion.h1
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-4xl lg:text-4xl font-bold max-w-3xl"
+            className="max-w-4xl text-4xl font-black tracking-tight lg:text-4xl"
           >
             Microsoft Dynamics 365 Solutions for Healthcare Organisations
           </motion.h1>
 
-          <p className="mt-6 text-md text-gray-200 max-w-2xl">
+          <p className="mt-6 max-w-3xl text-md leading-8 text-gray-200">
             DBSol Technologies helps healthcare organisations streamline
             financial management, procurement, inventory and operational
             processes through Microsoft Dynamics 365. Our ERP solutions support hospitals, clinics and healthcare suppliers with integrated business workflows, improved reporting and better operational visibility.

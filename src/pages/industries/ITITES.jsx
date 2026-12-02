@@ -84,8 +84,8 @@ export default function ITITES() {
           >
             IT & ITES Solutions for Digital Scale
           </motion.h1>
-/
-          <p className="mt-6 text-md text-gray-200 max-w-3xl">
+    
+          <p className="mt-6 max-w-3xl text-md leading-8 text-gray-200">
             DBSol Technologies helps IT and ITES organisations accelerate digital transformation through cloud computing, cybersecurity, data analytics and intelligent technology platforms. Our IT consulting and implementation services support businesses in modernising IT infrastructure, strengthening security, optimising operational processes and leveraging scalable digital solutions to improve efficiency, drive innovation and achieve sustainable business growth.
           </p>
 

@@ -37,20 +37,25 @@ export default function Contact() {
   };
 
   // email send
-  const sendEmail = (e) => {
+  const sendEmail = async (e) => {
     e.preventDefault();
 
-    emailjs
-      .sendForm(
+    try {
+      await emailjs.sendForm(
         "service_zakxdhu",
         "template_f8if95g",
         form.current,
         "WqsGjD4ltQ3Kgu4PA"
-      )
-      .then(
-        () => Swal.fire("Success", "Message sent!", "success"),
-        () => Swal.fire("Error", "Failed to send", "error")
       );
+      await Swal.fire("Success", "Message sent!", "success");
+    } catch (error) {
+      console.error("Contact form email failed:", error);
+      await Swal.fire(
+        "Error",
+        error?.text || "Unable to send your message. Please try again.",
+        "error"
+      );
+    }
   };
 
   return (

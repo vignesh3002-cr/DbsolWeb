@@ -117,11 +117,11 @@ export default function Manufacturing() {
             animate={{ opacity: 1, y: 0 }}
             className="text-4xl lg:text-4xl font-bold max-w-3xl"
           >
-            Manufacturing Solutions for the Digital Age
+           Microsoft Dynamics 365 Solutions for Manufacturing
           </motion.h1>
 
-          <p className="mt-6 text-md text-gray-200 max-w-2xl">
-            DBSol Technologies helps manufacturing organisations streamline production processes, optimise supply chains and improve operational efficiency through intelligent digital solutions and real-time insights.
+          <p className="mt-6 max-w-3xl text-md leading-8 text-gray-200">
+           DBSol Technologies helps manufacturers enhance productivity, improve supply chain visibility, and automate business processes through Microsoft Dynamics 365. Our solutions provide real-time insights, intelligent planning, and connected manufacturing operations to drive sustainable growth and operational excellence.
           </p>
 
           <div className="mt-10 flex gap-4">

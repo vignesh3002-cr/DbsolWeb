@@ -82,12 +82,11 @@ export default function Education() {
             animate={{ opacity: 1, y: 0 }}
             className="text-5xl lg:text-4xl font-bold max-w-3xl"
           >
-            Education Technology for the Digital Era
+            Microsoft Dynamics 365 Solutions for Education
           </motion.h1>
 
-          <p className="mt-6 text-md text-gray-200 max-w-2xl">
-            Modernize learning experiences with connected platforms,
-            real‑time student insights, and secure education systems.
+          <p className="mt-6 max-w-3xl text-md leading-8 text-gray-200">
+            DBSol Technologies helps educational institutions enhance learning experiences, streamline academic and administrative processes, and improve student outcomes through Microsoft Dynamics 365. Our solutions provide connected platforms, real-time insights, and secure education management systems.
           </p>
 
           <div className="mt-10 flex gap-4">

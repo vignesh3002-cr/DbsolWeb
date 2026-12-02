@@ -36,10 +36,10 @@ export default function TrustedClients() {
         <div className="relative overflow-hidden">
           <motion.div
             className="flex items-center gap-16"
-            animate={{ x: ["0%", "-100%"] }}
+            animate={{ x: ["0%", "-25%"] }}
             transition={{
               repeat: Infinity,
-              duration: 20,
+              duration: 10,
               ease: "linear",
             }}
           >

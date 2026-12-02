@@ -82,12 +82,11 @@ export default function Hospitality() {
             animate={{ opacity: 1, y: 0 }}
             className="text-5xl lg:text-4xl font-bold max-w-3xl"
           >
-            Hospitality Technology Solutions
+            Microsoft Dynamics 365 Solutions for Hospitality
           </motion.h1>
 
-          <p className="mt-6 text-md text-gray-200 max-w-2xl">
-            Elevate guest experiences, modernize hotel operations, and drive
-            loyalty with intelligent hospitality platforms.
+          <p className="mt-6 max-w-3xl text-md leading-8 text-gray-200">
+            DBSol Technologies helps hospitality businesses modernize operations, improve guest satisfaction, and optimize financial performance through Microsoft Dynamics 365. Our solutions provide real-time insights, process automation, and connected hospitality management systems that drive operational excellence and business growth.
           </p>
 
           <div className="mt-10 flex gap-4">

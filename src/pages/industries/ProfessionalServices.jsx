@@ -82,12 +82,11 @@ export default function ProfessionalServices() {
             animate={{ opacity: 1, y: 0 }}
             className="text-5xl lg:text-4xl font-bold max-w-3xl"
           >
-            Technology Solutions for Professional Services
+            Microsoft Dynamics 365 Solutions for Professional Services
           </motion.h1>
 
-          <p className="mt-6 text-md text-gray-200 max-w-2xl">
-            Empower consulting and service organizations with intelligent project,
-            client, and financial management platforms.
+          <p className="mt-6 max-w-3xl text-md leading-8 text-gray-200">
+            DBSol Technologies helps professional services firms streamline project management, client relationships, and financial operations through Microsoft Dynamics 365. Our solutions provide real-time insights, resource optimization, and connected business processes to drive growth and operational excellence.
           </p>
 
           <div className="mt-10 flex gap-4">

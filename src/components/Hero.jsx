@@ -53,7 +53,7 @@ export default function Home() {
             {slides[curnt].title}
           </h1>
 
-          <p className="mb-8 text-md text-gray-200 max-w-md">
+          <p className="mb-6 text-md leading-8 text-gray-200 max-w-md">
             {slides[curnt].desc}
           </p>
           
