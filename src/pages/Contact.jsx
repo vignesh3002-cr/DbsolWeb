@@ -1,16 +1,16 @@
-import React, { useRef, useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { FaPhoneAlt, FaEnvelope, FaMapMarkerAlt } from "react-icons/fa";
 import Consultation from "../components/Consultation";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
-import emailjs from "emailjs-com";
+import { apiRequest } from "../lib/api";
 import Swal from "sweetalert2";
 
 export default function Contact() {
-  const form = useRef();
   const [isMobile, setIsMobile] = useState(false);
+  const [isSending, setIsSending] = useState(false);
 
   // detect mobile
   useEffect(() => {
@@ -36,25 +36,29 @@ export default function Contact() {
     }
   };
 
-  // email send
   const sendEmail = async (e) => {
     e.preventDefault();
+    const contactForm = e.currentTarget;
+    const formData = new FormData(contactForm);
+    const body = Object.fromEntries(formData.entries());
 
+    setIsSending(true);
     try {
-      await emailjs.sendForm(
-        "service_zakxdhu",
-        "template_f8if95g",
-        form.current,
-        "WqsGjD4ltQ3Kgu4PA"
-      );
+      await apiRequest("/api/contact", {
+        method: "POST",
+        body,
+        auth: false,
+      });
+      contactForm.reset();
       await Swal.fire("Success", "Message sent!", "success");
     } catch (error) {
-      console.error("Contact form email failed:", error);
       await Swal.fire(
-        "Error",
-        error?.text || "Unable to send your message. Please try again.",
+        "Unable to send",
+        error.message || "Please try again later.",
         "error"
       );
+    } finally {
+      setIsSending(false);
     }
   };
 
@@ -103,7 +107,7 @@ export default function Contact() {
               whileHover={{ scale: 1.05 }}
               className="p-10 bg-white dark:bg-gray-800 rounded-2xl shadow-lg text-center"
             >
-              <a href="mailto:jayakumar.k@dbsoltechnologies.com">
+              <a href="mailto:aravinth.p@dbsoltechnologies.com">
                 <FaEnvelope className="mx-auto mb-4 text-3xl text-blue-600" />
                 <h3>Email</h3>
                 <p className="text-black dark:text-gray-200">aravinth.p@dbsoltechnologies.com</p>
@@ -135,7 +139,6 @@ export default function Contact() {
     </h2>
 
     <form
-      ref={form}
       onSubmit={sendEmail}
       className="grid gap-6 md:grid-cols-2"
     >
@@ -191,9 +194,10 @@ export default function Contact() {
 
       <button
         type="submit"
+        disabled={isSending}
         className="min-h-12 w-full rounded-lg bg-blue-600 px-8 py-3 text-lg font-semibold text-white transition hover:bg-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 md:col-span-2 md:w-auto md:justify-self-center"
       >
-        Submit
+        {isSending ? "Sending..." : "Submit"}
       </button>
     </form>
   </div>

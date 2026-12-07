@@ -1,6 +1,6 @@
 import { resolve } from 'node:path'
 import { createRequire } from 'node:module'
-import { defineConfig, loadEnv } from 'vite'
+import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
 const require = createRequire(import.meta.url)
@@ -8,7 +8,6 @@ const vitePrerender = require('vite-plugin-prerender')
 
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => {
-  const supabaseEnv = loadEnv(mode, resolve(process.cwd(), 'Backend'), '')
   const shouldPrerender = mode === 'production' && process.env.VERCEL !== '1'
   const prerenderPlugin = shouldPrerender
     ? vitePrerender({
@@ -23,14 +22,6 @@ export default defineConfig(({ mode }) => {
 
   return {
     plugins: [react(), ...(prerenderPlugin ? [prerenderPlugin] : [])],
-    define: {
-      'import.meta.env.VITE_SUPABASE_URL': JSON.stringify(
-        supabaseEnv.NEXT_PUBLIC_SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL,
-      ),
-      'import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY': JSON.stringify(
-        supabaseEnv.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,
-      ),
-    },
     build: {
       chunkSizeWarningLimit: 2000,
       rolldownOptions: {
