@@ -9,6 +9,7 @@ export default function EmployeeForm() {
   const existing = location.state;
   const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
+  const [password, setPassword] = useState("");
 const [employee, setEmployee] = useState({
   empId: existing?.empId || "",
   firstName: existing?.firstName || "",
@@ -40,6 +41,17 @@ const [employee, setEmployee] = useState({
  const handleSubmit = async (e) => {
   e.preventDefault();
   setError("");
+
+  const trimmedPassword = password.trim();
+  if (!existing && trimmedPassword.length < 8) {
+    setError("Please set a login password of at least 8 characters.");
+    return;
+  }
+  if (trimmedPassword && trimmedPassword.length < 8) {
+    setError("The login password must be at least 8 characters.");
+    return;
+  }
+
   setSaving(true);
 
   const row = {
@@ -70,7 +82,7 @@ const [employee, setEmployee] = useState({
         : "/api/employees",
       {
         method: existing ? "PATCH" : "POST",
-        body: row,
+        body: trimmedPassword ? { ...row, password: trimmedPassword } : row,
       },
     );
 
@@ -157,6 +169,32 @@ const [employee, setEmployee] = useState({
                 className="w-full border rounded-xl p-3"
                 required
               />
+            </div>
+
+            <div>
+              <label className="block text-sm font-semibold mb-2">
+                {existing ? "Reset Login Password" : "Login Password"}
+              </label>
+              <input
+                type="password"
+                name="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                className="w-full border rounded-xl p-3"
+                placeholder={
+                  existing
+                    ? "Leave blank to keep current password"
+                    : "Minimum 8 characters"
+                }
+                autoComplete="new-password"
+                minLength={existing ? undefined : 8}
+                required={!existing}
+              />
+              <p className="mt-1 text-xs text-slate-500">
+                {existing
+                  ? "Only fill this to reset the employee's login password."
+                  : "The employee signs in with their Employee ID and this password."}
+              </p>
             </div>
 
             <div>
